@@ -66,6 +66,7 @@ a{color:inherit}
 .av{width:138px;height:138px;margin:0 auto 20px;border-radius:50%;background:var(--off);display:grid;place-items:center;position:relative;
   box-shadow:0 0 0 1px rgba(145,162,156,.9),0 0 0 8px var(--creme),0 0 0 9px rgba(145,162,156,.45)}
 .av .mono{width:62%;color:var(--salvia)}
+.av img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center}
 .av::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid transparent;border-top-color:var(--salvia);animation:gira 14s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
 h1{font-size:46px;letter-spacing:.07em;text-transform:uppercase}
@@ -223,7 +224,7 @@ dialog.saindo::backdrop{opacity:0;transition:opacity .22s}
 
 <main class="pg">
   <header class="blk">
-    <div class="av rv"><span class="mono" role="img" aria-label="Monograma My Camera"></span></div>
+    <div class="av rv"><img src="midia/perfil.jpg" alt="As fundadoras da My Camera" width="480" height="480" fetchpriority="high" decoding="async"></div>
     <h1 class="rv" style="--d:.08s">My Camera</h1>
     <span class="cap std rv" style="--d:.14s">Studeo</span>
     <p class="slogan script rv" style="--d:.2s">Propósito em cada detalhe.</p>
