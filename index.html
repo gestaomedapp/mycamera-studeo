@@ -69,7 +69,7 @@ a{color:inherit}
 .av::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid transparent;border-top-color:var(--salvia);animation:gira 14s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
 h1{font-size:46px;letter-spacing:.07em;text-transform:uppercase}
-.std{display:block;color:var(--salvia-esc);margin:8px 0 22px;font-size:12px;letter-spacing:.5em;padding-left:.5em}
+.std{display:block;color:#51625C;margin:8px 0 22px;font-size:12px;letter-spacing:.5em;padding-left:.5em}
 .slogan{font:400 38px/1.25 var(--script);color:var(--salvia-esc);margin:0 auto 34px}
 .stack{display:grid;gap:12px}
 .stack .btn{width:100%;min-height:62px;font-size:17px}
@@ -79,10 +79,13 @@ h1{font-size:46px;letter-spacing:.07em;text-transform:uppercase}
 .tile{position:relative;border:0;padding:0;cursor:pointer;border-radius:18px;overflow:hidden;font:inherit;text-align:left;width:100%;
   background-size:cover;background-position:center;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .tile:hover{transform:translateY(-4px);box-shadow:0 22px 34px -22px rgba(42,36,32,.6)}
-.tile.img{background-image:var(--img)!important}
+.tile.img{background:var(--img) center/cover no-repeat!important}
 .reel{aspect-ratio:9/16;color:var(--off);isolation:isolate;background:linear-gradient(165deg,#B4C0BA,#6C7E77)}
 .reel::before{content:"";position:absolute;inset:auto -30% -16% -30%;height:66%;border-radius:50% 50% 0 0;background:rgba(255,255,255,.16);z-index:-1}
-.reel.img::before{inset:45% 0 0;height:auto;border-radius:0;background:linear-gradient(transparent,rgba(42,36,32,.55))}
+.reel.img::before{inset:0;height:auto;border-radius:0;background:rgba(42,36,32,0);transition:background .5s var(--ease)}
+.reel.img:hover::before{background:rgba(42,36,32,.12)}
+.reel.img .rl{visibility:hidden}
+.reel.img .play{top:66%;background:rgba(247,243,238,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .play{position:absolute;left:50%;top:44%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(247,243,238,.94);display:grid;place-items:center;transition:transform .5s var(--ease)}
 .play::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(247,243,238,.9);animation:pulso 2.4s var(--ease) infinite}
 @keyframes pulso{from{transform:scale(1);opacity:.9}to{transform:scale(1.7);opacity:0}}
@@ -96,10 +99,19 @@ h1{font-size:46px;letter-spacing:.07em;text-transform:uppercase}
 .post .pf{display:flex;justify-content:space-between;align-items:center;font:400 9px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--salvia-esc)}
 .post .dots{display:flex;gap:4px}.post .dots i{width:6px;height:6px;border-radius:50%;background:var(--salvia);opacity:.4}.post .dots i:first-child{opacity:1}
 .post.img>*{visibility:hidden}
+.post .cnt{display:none}
+.post.img>.cnt{visibility:visible;display:flex;align-items:center;gap:6px;position:absolute;top:12px;right:12px;padding:5px 10px;border-radius:99px;
+  background:rgba(247,243,238,.92);color:var(--salvia-esc);font:400 10px/1 var(--sans);letter-spacing:.14em;transition:background .4s,color .4s}
+.post.img>.cnt svg{width:11px;height:11px}
+.post.img:hover>.cnt{background:var(--salvia-esc);color:var(--off)}
 
 /* nossa história */
 .hist{text-align:left;background:var(--off);border-radius:var(--r);padding:32px 26px;scroll-margin-top:24px}
 .hist .eyebrow{text-align:center}
+.duo{margin:0 0 26px;border-radius:18px;overflow:hidden;aspect-ratio:1/1;background:var(--creme)}
+.duo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform:scale(1.08);transition:transform 1.6s var(--ease)}
+.hist.in .duo img{transform:scale(1)}
+.duo:hover img{transform:scale(1.03)}
 .quote{font:500 27px/1.22 var(--serif);border-left:2px solid var(--salvia);padding-left:20px;margin:0 0 24px}
 .hist p+p{margin-top:12px}
 .frentes{display:grid;gap:10px;margin-top:28px}
@@ -180,7 +192,7 @@ dialog.saindo::backdrop{opacity:0;transition:opacity .22s}
 .lb video,.lb .ph{max-height:calc(100vh - 130px);max-width:100%;aspect-ratio:9/16;border-radius:18px;background:#2A2420}
 .lb .ph{width:min(360px,100%);display:grid;place-items:center;color:var(--creme);text-align:center;padding:30px;font:300 15px/1.5 var(--sans)}
 .lb .ph b{display:block;font:500 30px var(--serif);margin-bottom:8px}
-.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:min(440px,100%);border-radius:18px;scrollbar-width:none;scroll-behavior:smooth}
+.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:min(440px,100%,calc((100vh - 200px) * .8));border-radius:18px;scrollbar-width:none;scroll-behavior:smooth}
 .sl::-webkit-scrollbar{display:none}
 .sl>*{flex:none;width:100%;aspect-ratio:4/5;scroll-snap-align:start;object-fit:cover;background:var(--off)}
 .sl .ph{max-height:none;aspect-ratio:4/5;border-radius:0;background:var(--off);color:var(--marrom)}
@@ -228,6 +240,7 @@ dialog.saindo::backdrop{opacity:0;transition:opacity .22s}
 
   <section class="blk hist rv" id="historia">
     <span class="cap eyebrow">Nossa história</span>
+    <figure class="duo"><img src="midia/fundadoras.jpg" alt="As duas fundadoras da My Camera" width="1000" height="1154" loading="lazy" decoding="async"></figure>
     <blockquote class="quote">A My Camera nasceu do olhar de duas estudantes de Odontologia sobre a comunicação na saúde.</blockquote>
     <p>Por vivermos a área de perto, sabemos o que um bom conteúdo precisa transmitir: confiança, profissionalismo e credibilidade, sem apagar a personalidade de cada profissional.</p>
     <p>Por isso unimos estratégia, audiovisual e design para transformar o seu conhecimento em uma comunicação que aproxima, desperta interesse e valoriza o seu trabalho.</p>
@@ -286,8 +299,8 @@ dialog.saindo::backdrop{opacity:0;transition:opacity .22s}
    Enquanto um arquivo não existir, aparece um cartão "Em breve".
    =================================================================== */
 var TRABALHOS = [
-  { tipo: "reel",      titulo: "Em breve", formato: "Reel",      capa: "midia/reel.jpg", video: "midia/reel.mp4" },
-  { tipo: "carrossel", titulo: "Em breve", formato: "Carrossel", imagens: ["midia/carrossel-1.jpg", "midia/carrossel-2.jpg", "midia/carrossel-3.jpg"] }
+  { tipo: "reel",      titulo: "Diastema", formato: "Reel · Dra. Vanessa Dias",      capa: "midia/reel.jpg", video: "midia/reel.mp4" },
+  { tipo: "carrossel", titulo: "Diastema", formato: "Carrossel · Dra. Vanessa Dias", imagens: ["midia/carrossel-1.jpg", "midia/carrossel-2.jpg", "midia/carrossel-3.jpg", "midia/carrossel-4.jpg", "midia/carrossel-5.jpg", "midia/carrossel-6.jpg"] }
 ];
 var WHATS = "5544991227522";
 
@@ -317,7 +330,8 @@ TRABALHOS.forEach(function (t, k) {
     usaImagem(b, t.capa);
   } else {
     b.setAttribute("aria-label", "Ver carrossel: " + t.titulo);
-    b.innerHTML = '<span class="pt">' + esc(t.formato) + '<span class="script">' + esc(t.titulo.toLowerCase()) + '</span></span><span class="pf"><span>Arraste</span><span class="dots"><i></i><i></i><i></i></span></span>';
+    b.innerHTML = '<span class="pt">' + esc(t.formato) + '<span class="script">' + esc(t.titulo.toLowerCase()) + '</span></span><span class="pf"><span>Arraste</span><span class="dots"><i></i><i></i><i></i></span></span>' +
+      (t.imagens && t.imagens.length > 1 ? '<span class="cnt"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="3.5" y=".5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor"/><path d="M.5 3.5v6.5a1.5 1.5 0 0 0 1.5 1.5h6.5" fill="none" stroke="currentColor"/></svg>1/' + t.imagens.length + "</span>" : "");
     usaImagem(b, t.imagens && t.imagens[0]);
   }
   b.onclick = function () { abrir(t); };
@@ -347,11 +361,21 @@ function abrir(t) {
     var nav = body.querySelector(".nav");
     if (nav) {
       var bt = nav.querySelectorAll("button"), pg = document.getElementById("pg");
-      var atual = function () { return Math.round(sl.scrollLeft / sl.clientWidth); };
+      var atual = function () { return sl.clientWidth ? Math.round(sl.scrollLeft / sl.clientWidth) : 0; };
       var upd = function () { var i = atual(); pg.textContent = (i + 1) + " / " + imgs.length; bt[0].disabled = i === 0; bt[1].disabled = i === imgs.length - 1; };
-      bt[0].onclick = function () { sl.scrollTo({ left: (atual() - 1) * sl.clientWidth }); };
-      bt[1].onclick = function () { sl.scrollTo({ left: (atual() + 1) * sl.clientWidth }); };
-      sl.addEventListener("scroll", upd, { passive: true }); upd();
+      var alvo = null; /* página de destino enquanto a rolagem anima */
+      var ir = function (d) {
+        var i = Math.max(0, Math.min(imgs.length - 1, (alvo !== null ? alvo : atual()) + d));
+        alvo = i; sl.scrollTo({ left: i * sl.clientWidth });
+        pg.textContent = (i + 1) + " / " + imgs.length; bt[0].disabled = i === 0; bt[1].disabled = i === imgs.length - 1;
+      };
+      bt[0].onclick = function () { ir(-1); };
+      bt[1].onclick = function () { ir(1); };
+      sl.addEventListener("pointerdown", function () { alvo = null; });
+      sl.addEventListener("scroll", function () {
+        if (alvo === null) return upd();
+        if (Math.abs(sl.scrollLeft - alvo * sl.clientWidth) < 2) { alvo = null; upd(); }
+      }, { passive: true }); upd();
     }
   }
   document.documentElement.style.overflow = "hidden";
