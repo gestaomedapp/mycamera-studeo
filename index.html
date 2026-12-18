@@ -33,7 +33,7 @@ a{color:inherit}
 .cap{font:400 11px/1.5 var(--sans);letter-spacing:.24em;text-transform:uppercase}
 .script{font-family:var(--script);font-weight:400;line-height:1}
 .mono,.logo{display:block;background:currentColor}
-.mono{-webkit-mask:url(assets/monograma.png) center/contain no-repeat;mask:url(assets/monograma.png) center/contain no-repeat;aspect-ratio:500/318}
+.mono{-webkit-mask:url(assets/monograma.png) center/contain no-repeat;mask:url(assets/monograma.png) center/contain no-repeat;aspect-ratio:410/280}
 /* logo original recortada: só o monograma e "MY CAMERA" (a linha de baixo do arquivo não é usada) */
 .logo{aspect-ratio:900/428;
   -webkit-mask:url(assets/logo.png) top center/100% auto no-repeat,linear-gradient(135deg,transparent 14%,#000 14.5%);-webkit-mask-composite:source-in;
@@ -63,9 +63,9 @@ a{color:inherit}
 .eyebrow{display:block;color:var(--salvia-esc);margin-bottom:18px}
 
 /* topo */
-.av{width:138px;height:138px;margin:0 auto 20px;border-radius:50%;background:var(--off);display:grid;place-items:center;position:relative;
+.av{width:138px;height:138px;margin:0 auto 20px;border-radius:50%;background:var(--creme);display:grid;place-items:center;position:relative;
   box-shadow:0 0 0 1px rgba(145,162,156,.9),0 0 0 8px var(--creme),0 0 0 9px rgba(145,162,156,.45)}
-.av .mono{width:62%;color:var(--salvia)}
+.av .mono{width:66%;color:var(--salvia)}
 .av img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center}
 .av::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid transparent;border-top-color:var(--salvia);animation:gira 14s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
